@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Русь-Україна: гра</title>
+<meta name="claude:search" content="Навчальна гра з історії України на тему Русь-Україна (Київська держава) для підготовки до НМТ. П'ять станцій: стрічка часу з датами, «Хто я?» про князів і діячів культури, словник термінів, пам'ятки культури та бліц «правда чи ні» на час. Темно-синє тло з золотом і кіновар'ю в давньоруському стилі.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12284a;--bg2:#0b1b34;--gold:#e3b24f;--red:#d2452c;--parch:#f7eedb;--ink:#2a1a0e;--txt:#f3ead6;--ok:#3f9a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Ruslan Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:28px 16px 20px;text-align:center;border-bottom:3px solid var(--gold)}
+header svg{width:min(260px,70vw);height:auto;display:block;margin:0 auto 10px}
+header h1{font-size:clamp(32px,8vw,52px);color:var(--gold)}
+header p{margin:8px auto 0;max-width:560px;opacity:.85}
+header .zh{display:block;width:min(150px,40vw);height:auto;margin:0 auto 18px;opacity:.95}
+#rank{display:inline-block;margin-top:14px;padding:6px 14px;border:1px solid var(--gold);border-radius:20px;color:var(--gold);font-weight:600}
+</style>
+<header>
+<img class="zh" src="data:image/png;base64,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" alt="znohub">
+<svg viewBox="0 0 260 120" aria-hidden="true">
+<g fill="#e3b24f">
+<path d="M120 22c0-12 10-18 10-18s10 6 10 18v6h-20z"/><rect x="128.5" y="0" width="3" height="10"/>
+<path d="M78 46c0-10 8-15 8-15s8 5 8 15v5H78z"/><path d="M166 46c0-10 8-15 8-15s8 5 8 15v5h-16z"/>
+<path d="M44 66c0-8 6-12 6-12s6 4 6 12v4H44z"/><path d="M204 66c0-8 6-12 6-12s6 4 6 12v4h-12z"/>
+</g>
+<g fill="#f7eedb">
+<rect x="116" y="28" width="28" height="92"/><rect x="74" y="51" width="24" height="69"/><rect x="162" y="51" width="24" height="69"/>
+<rect x="40" y="70" width="20" height="50"/><rect x="200" y="70" width="20" height="50"/><rect x="30" y="92" width="200" height="28"/>
+</g>
+<g fill="#12284a"><path d="M124 120v-30a6 6 0 0 1 12 0v30z"/><path d="M82 84a4 4 0 0 1 8 0v14h-8z"/><path d="M170 84a4 4 0 0 1 8 0v14h-8z"/><path d="M126 44a4 4 0 0 1 8 0v14h-8z"/></g>
+</svg>
+<h1>Русь-Україна</h1>
+<p>П'ять станцій за програмою НМТ: дати, діячі, терміни, пам'ятки і бліц. Збирай славу — здобувай вищий титул.</p>
+<div id="rank"></div>
+</header>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.st{background:var(--parch);color:var(--ink);text-align:left;padding:18px;border-radius:16px;display:grid;gap:6px;border:2px solid transparent;transition:transform .15s}
+.st:hover{transform:translateY(-2px);border-color:var(--gold)}
+.st b{font-family:"Ruslan Display",Georgia,serif;font-weight:400;font-size:22px;color:var(--red)}
+.st span{font-size:15px}
+.st i{font-style:normal;font-size:14px;font-weight:600;color:#7a5a1e}
+#stage{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top h2{color:var(--gold);font-size:clamp(24px,5vw,34px)}
+.ghost{background:transparent;color:var(--txt);border:1px solid #ffffff55;padding:0 14px}
+.pill{background:var(--gold);color:var(--ink);font-weight:800;padding:6px 12px;border-radius:20px}
+.card{background:var(--parch);color:var(--ink);border-radius:16px;padding:18px}
+.hint{font-size:14px;opacity:.75;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:14px}
+.opt{background:#fff;color:var(--ink);border:2px solid #d9c9a3;padding:10px 12px;text-align:left}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.sel{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.opt[disabled]{cursor:default}
+.ev{display:flex;gap:10px;align-items:center}
+.ev em{flex:none;width:30px;height:30px;border-radius:50%;background:#eadbb8;display:grid;place-items:center;font-style:normal;font-weight:800}
+.ev.sel em{background:var(--red);color:#fff}
+.ev small{margin-left:auto;font-weight:800;color:#7a5a1e}
+.main{background:var(--red);color:#fff;font-weight:800;padding:0 22px;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.clue{margin:8px 0;padding:10px 12px;background:#fff;border-left:4px solid var(--gold);border-radius:8px}
+.pairs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.pairs>div{display:grid;gap:8px;align-content:start}
+.pairs .opt{font-size:15px;min-height:52px}
+.opt{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:560px){.pairs{grid-template-columns:1fr}.pairs>div:first-child{display:flex;flex-wrap:wrap;gap:8px}.pairs>div:first-child .opt{min-height:44px;flex:1 1 auto}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.st{grid-column:span 2}.st:nth-child(4){grid-column:2/span 2}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.big{font-size:clamp(19px,4vw,24px);font-weight:600;margin:6px 0 0}
+.bar{height:8px;background:#ffffff22;border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar div{height:100%;background:var(--gold);transition:width 1s linear}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tf button{font-weight:800;font-size:18px;min-height:56px;color:#fff}
+.fb{min-height:48px;margin-top:12px;font-size:15px}
+.res{text-align:center}
+.res h2{color:var(--red);font-size:clamp(26px,6vw,40px)}
+.stars{font-size:40px;color:var(--gold);letter-spacing:6px}
+.res ul{text-align:left;padding-left:20px}
+.res li{margin:6px 0}
+footer{text-align:center;font-size:13px;opacity:.6;padding:0 16px 24px}
+</style>
+<main>
+<section id="home"><div class="grid" id="stations"></div></section>
+<section id="stage"></section>
+</main>
+<footer>znohub · Зміст — за програмою НМТ з історії України, розділ «Русь-Україна (Київська держава)»</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+const EVENTS=[
+[860,"Похід Аскольда на Константинополь"],
+[882,"Олег об'єднує північні й південні руські землі"],
+[907,"Перший похід Олега на Константинополь"],
+[911,"Другий похід Олега на Константинополь"],
+[941,"Похід Ігоря: флот спалено «грецьким вогнем»"],
+[944,"Другий похід Ігоря на Константинополь"],
+[988,"Запровадження християнства як державної релігії"],
+[1019,"Ярослав Мудрий посідає київський стіл"],
+[1036,"Ярослав Мудрий розгромив печенігів"],
+[1054,"Кінець князювання Ярослава Мудрого"],
+[1097,"Любецький з'їзд (снем) князів"],
+[1113,"Володимир Мономах — київський князь; укладено «Повість минулих літ»"],
+[1187,"Перша згадка назви «Україна»; створено «Слово о полку Ігоревім»"]];
+
+const PEOPLE=[
+["Аскольд",["За мого правління Русь уклала перший відомий договір з Візантією.","Мене підступно вбив Олег у 882 р.","860 р. — мій похід на Константинополь."]],
+["Олег",["Я прийшов з півночі й зробив Київ центром держави.","За переказом, прибив свій щит на воротах Царграда.","У 882 р. об'єднав північні та південні руські землі."]],
+["Ігор",["Ходив на Константинополь у 941 і 944 рр.","Першого разу мій флот спалили «грецьким вогнем».","Загинув від рук деревлян, коли вдруге збирав полюддя."]],
+["Ольга",["Упорядкувала збір данини: встановила «уроки» й «погости».","Жорстоко помстилася деревлянам за смерть чоловіка.","Охрестилася в Константинополі."]],
+["Святослав",["Розгромив Хозарський каганат.","Хотів перенести столицю на Дунай, у Переяславець.","Попереджав ворогів: «Іду на ви!»"]],
+["Володимир Великий",["Збудував Десятинну церкву.","Звів «Змієві вали» проти печенігів.","У 988 р. запровадив християнство як державну релігію."]],
+["Ярослав Мудрий",["Мене звуть «тестем Європи» за шлюбну дипломатію.","Видав «Руську правду».","Збудував Софійський собор у Києві."]],
+["Ізяслав, Святослав і Всеволод Ярославичі",["Ми правили втрьох — тріумвіратом.","Доповнили закон батька «Правдою Ярославичів».","Ми — сини Ярослава Мудрого."]],
+["Володимир Мономах",["Написав «Повчання дітям».","Був ініціатором Любецького з'їзду 1097 р.","У 1113 р. кияни запросили мене на київський стіл."]],
+["Мстислав Володимирович",["Мене теж називають Великим.","Я — син Володимира Мономаха.","Після моєї смерті 1132 р. Русь поринула в роздробленість."]],
+["Ярослав Осмомисл",["Галицький князь доби роздробленості.","Автор «Слова о полку Ігоревім» писав, що я «підпираю гори угорські».","Моє прізвисько натякає на мою мудрість і освіченість."]],
+["Митрополит Іларіон",["Перший митрополит Київський із русичів.","Мене поставив на митрополію Ярослав Мудрий.","Написав «Слово про закон і благодать»."]],
+["Антоній Печерський",["Повернувся з Афону й оселився в печері над Дніпром.","Мене зображено на Свенській іконі Богородиці.","Заснував Києво-Печерський монастир."]],
+["Іконописець Алімпій",["Чернець Києво-Печерського монастиря.","За переказом, мої ікони дописували ангели.","Перший відомий на ім'я давньоруський іконописець."]],
+["Літописець Нестор",["Чернець Києво-Печерського монастиря.","Написав житія Бориса і Гліба та Феодосія Печерського.","Уклав «Повість минулих літ»."]]];
+
+const TERMS=[
+["Племінний союз","Об'єднання кількох споріднених племен"],
+["Князь","Правитель держави чи князівства, ватажок дружини"],
+["Полюддя","Щорічний об'їзд князем із дружиною підвладних земель для збору данини"],
+["Язичництво","Віра в багатьох богів, обожнення сил природи"],
+["Християнство","Віра в Ісуса Христа як Сина Божого і Спасителя"],
+["Шлюбна дипломатія","Зміцнення зв'язків з іншими державами через династичні шлюби"],
+["Роздробленість","Розпад держави на окремі, фактично незалежні князівства"],
+["Віче","Народні збори вільних мешканців міста"],
+["Вотчинне землеволодіння","Спадкова земельна власність, яку можна продати чи передати"],
+["Умовне землеволодіння","Земля, отримана за службу, без права спадкування"],
+["Боярин","Представник верхівки знаті, великий землевласник"],
+["Смерд","Вільний селянин-общинник, що сплачував данину"],
+["Ізгой","Людина, яка втратила свій попередній соціальний стан"],
+["Закуп","Людина, яка взяла позику («купу») і відробляла її"],
+["Рядович","Людина, що уклала угоду («ряд») з феодалом і працювала на нього"],
+["Холоп","Невільник, цілком залежний від пана"],
+["Ікона","Живописне зображення святих на дерев'яній дошці"],
+["Мозаїка","Зображення, складене з кольорових шматочків скла (смальти) чи каміння"],
+["Фреска","Живопис фарбами по вогкому тиньку"],
+["Книжкова мініатюра","Кольорова ілюстрація в рукописній книзі"],
+["Билина","Народна епічна пісня про богатирів"],
+["Літопис","Історичний твір, де події викладено за роками"]];
+
+const MONS=[
+["Коли збудовано Софійський собор у Києві?","Перша половина XI ст.",["1036 р.","1108–1113 рр.","Кінець XII – початок XIII ст."]],
+["Коли закладено Спасо-Преображенський собор у Чернігові?","1036 р.",["1073–1078 рр.","1108–1113 рр.","988 р."]],
+["Коли збудовано Успенський собор Києво-Печерської лаври?","1073–1078 рр.",["1019–1054 рр.","1108–1113 рр.","1036 р."]],
+["Коли збудовано Михайлівський Золотоверхий собор?","1108–1113 рр.",["Перша половина XI ст.","1073–1078 рр.","1187 р."]],
+["Який храм Чернігова збудовано наприкінці XII – на початку XIII ст.?","П'ятницька церква",["Спасо-Преображенський собор","Десятинна церква","Успенський собор"]],
+["Де розміщені мозаїки Богоматері Оранти та Христа Вседержителя?","Софійський собор у Києві",["Успенський собор Києво-Печерської лаври","Спасо-Преображенський собор у Чернігові","П'ятницька церква в Чернігові"]],
+["У якій книзі є мініатюра «Євангеліст Лука»?","Остромирове Євангеліє (1056–1057 рр.)",["«Ізборник» (1073 р.)","«Повість минулих літ»","«Слово о полку Ігоревім»"]],
+["У якій книзі зображено родину князя Святослава Ярославовича?","«Ізборник» (1073 р.)",["Остромирове Євангеліє","«Руська правда»","«Повчання дітям»"]],
+["На якій іконі поряд із Богородицею зображено Антонія і Феодосія Печерських?","Свенська ікона Богородиці",["Вишгородська ікона Богородиці","Мозаїка Оранти","Мініатюра «Євангеліст Лука»"]],
+["Яка ікона Богородиці названа за містом поблизу Києва, де вона зберігалася?","Вишгородська",["Свенська","Печерська","Чернігівська"]]];
+
+const BLITZ=[
+["Любецький з'їзд князів відбувся 1097 р.",1],
+["Ярослав Мудрий розгромив печенігів 1097 р.",0,"Печенігів розгромлено 1036 р."],
+["«Повість минулих літ» укладено 1113 р.",1],
+["Християнство як державну релігію запровадила княгиня Ольга.",0,"Це зробив Володимир Великий 988 р."],
+["Назву «Україна» вперше згадано в літописі під 1187 р.",1],
+["Олег об'єднав північні й південні руські землі 988 р.",0,"Олег об'єднав землі 882 р."],
+["Смерд — вільний селянин-общинник.",1],
+["Закуп — невільник, якого можна продати.",0,"Закуп відробляв позику («купу»); невільник — холоп."],
+["Фреску пишуть фарбами по вогкому тиньку.",1],
+["Михайлівський Золотоверхий собор збудовано 1036 р.",0,"Його збудовано 1108–1113 рр."],
+["Ігор загинув від рук деревлян.",1],
+["«Руську правду» видав Святослав.",0,"«Руську правду» видав Ярослав Мудрий."],
+["Іларіон — автор «Слова про закон і благодать».",1],
+["Нестор заснував Києво-Печерський монастир.",0,"Монастир заснував Антоній Печерський; Нестор — літописець."],
+["Віче — це народні збори.",1],
+["Вотчину давали лише на час служби.",0,"Вотчина — спадкова власність; на час служби давали умовне землеволодіння."],
+["Ізгой — людина, що втратила попередній соціальний стан.",1],
+["Аскольд ходив на Константинополь 911 р.",0,"Аскольд — 860 р.; 911 р. — похід Олега."],
+["Володимир Мономах став київським князем 1113 р.",1],
+["Ярослав Мудрий князював у Києві 1019–1054 рр.",1],
+["Мозаїка Оранти прикрашає Успенський собор лаври.",0,"Оранта — у Софійському соборі в Києві."],
+["«Слово о полку Ігоревім» створено 1187 р.",1],
+["Полюддя — збори вільних мешканців міста.",0,"Це віче; полюддя — об'їзд земель для збору данини."],
+["Ігор ходив на Константинополь 941 і 944 рр.",1],
+["Перший відомий договір Русі з Візантією уклали 860 р.",1],
+["Спасо-Преображенський собор стоїть у Києві.",0,"Він у Чернігові."],
+["Святослав розгромив Хозарський каганат.",1],
+["Рядович — син князя, що не мав уділу.",0,"Рядович уклав «ряд» (угоду) з феодалом."]];
+
+const ST=[
+{id:"chrono",n:"Стрічка часу",d:"Розстав події в хронологічному порядку.",max:15},
+{id:"who",n:"Хто я?",d:"Вгадай діяча за підказками. Менше підказок — більше слави.",max:24},
+{id:"terms",n:"Словник дружинника",d:"З'єднай терміни з їхніми значеннями.",max:15},
+{id:"mons",n:"Скарби Русі",d:"Пам'ятки: коли збудовано, де шукати.",max:20},
+{id:"blitz",n:"Бліц",d:"60 секунд: правда чи ні?",max:28}];
+const RANKS=[[0,"Смерд"],[15,"Дружинник"],[35,"Боярин"],[60,"Князь"],[85,"Великий князь"]];
+
+let best={},timer=null;
+const home=$("#home"),stage=$("#stage");
+
+function drawHome(){
+  const tot=ST.reduce((s,x)=>s+(best[x.id]||0),0);
+  const r=RANKS.filter(x=>tot>=x[0]).pop();
+  const nx=RANKS.find(x=>x[0]>tot);
+  $("#rank").textContent=`Титул: ${r[1]} · слава ${tot}`+(nx?` (до «${nx[1]}» — ${nx[0]-tot})`:"");
+  $("#stations").innerHTML=ST.map(s=>`<button class="st" data-g="${s.id}"><b>${s.n}</b><span>${s.d}</span><i>Рекорд: ${best[s.id]||0} / ${s.max}</i></button>`).join("");
+  home.style.display="";stage.style.display="none";
+}
+$("#stations").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)start(b.dataset.g)});
+
+let G={};
+function start(id){
+  clearInterval(timer);
+  G={id,score:0,miss:[],i:0};
+  home.style.display="none";stage.style.display="block";
+  ({chrono:chrono,who:who,terms:terms,mons:mons,blitz:blitz})[id]();
+  window.scrollTo({top:document.querySelector("main").offsetTop-8});
+}
+function top(title,extra=""){
+  return `<div class="top"><button class="ghost" data-act="home">← Станції</button><h2>${title}</h2><span class="pill">${extra}Слава: ${G.score}</span></div>`;
+}
+stage.addEventListener("click",e=>{
+  const a=e.target.closest("[data-act]");if(!a)return;
+  if(a.dataset.act==="home"){clearInterval(timer);drawHome()}
+  if(a.dataset.act==="again")start(G.id);
+});
+
+function finish(){
+  clearInterval(timer);
+  const s=ST.find(x=>x.id===G.id);
+  const rec=G.score>(best[G.id]||0);
+  if(rec){best[G.id]=G.score;try{localStorage.setItem('rus-best',JSON.stringify(best))}catch(e){}}
+  const p=G.score/s.max,st=p>=.85?3:p>=.55?2:p>=.25?1:0;
+  stage.innerHTML=top(s.n)+`<div class="card res"><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div>
+  <h2>${G.score} / ${s.max}</h2><p>${rec?"Новий рекорд!":"Рекорд: "+(best[G.id]||0)}</p>
+  ${G.miss.length?`<p><b>Варто повторити:</b></p><ul>${G.miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:"<p>Без жодної помилки. Гідно літопису!</p>"}
+  <div class="row" style="justify-content:center"><button class="main" data-act="again">Ще раз</button><button class="main" style="background:var(--bg)" data-act="home">До станцій</button></div></div>`;
+}
+
+/* 1. Стрічка часу */
+function chrono(){
+  if(G.i===3)return finish();
+  const pool=sh(EVENTS).slice(0,5);
+  let order=[],checked=false;
+  const draw=()=>{
+    stage.innerHTML=top("Стрічка часу",`Раунд ${G.i+1}/3 · `)+`<div class="card"><p class="hint">Натискай події від найдавнішої до найпізнішої. Повторний дотик скасовує вибір.</p>
+    <div class="opts" style="grid-template-columns:1fr">${pool.map((e,k)=>{
+      const n=order.indexOf(k);let cls="opt ev"+(n>=0?" sel":"");
+      if(checked){const right=[...pool].sort((a,b)=>a[0]-b[0]).indexOf(e);cls="opt ev "+(right===n?"ok":"no")}
+      return `<button class="${cls}" data-k="${k}" ${checked?"disabled":""}><em>${n>=0?n+1:""}</em><span>${e[1]}</span>${checked?`<small>${e[0]}</small>`:""}</button>`}).join("")}</div>
+    ${checked?`<p class="fb"><b>Правильний порядок:</b> ${[...pool].sort((a,b)=>a[0]-b[0]).map(e=>e[0]).join(" → ")}</p><button class="main" id="nx">Далі</button>`
+    :`<button class="main" id="ck" ${order.length<5?"disabled style='opacity:.5'":""}>Перевірити</button>`}</div>`;
+  };
+  draw();
+  stage.onclick=e=>{
+    const b=e.target.closest("[data-k]");
+    if(b&&!checked){const k=+b.dataset.k,j=order.indexOf(k);j>=0?order.splice(j,1):order.push(k);draw();return}
+    if(e.target.id==="ck"){
+      checked=true;const sorted=[...pool].sort((a,b)=>a[0]-b[0]);
+      order.forEach((k,n)=>{if(sorted[n]===pool[k])G.score++;else G.miss.push(`${pool[k][0]} — ${pool[k][1]}`)});
+      draw();
+    }
+    if(e.target.id==="nx"){G.i++;stage.onclick=null;chrono()}
+  };
+}
+
+/* 2. Хто я? */
+let whoSet=[];
+function who(){
+  if(G.i===0)whoSet=sh(PEOPLE).slice(0,8);
+  if(G.i===8)return finish();
+  const [name,clues]=whoSet[G.i];
+  const opts=sh([name,...sh(PEOPLE.filter(p=>p[0]!==name)).slice(0,3).map(p=>p[0])]);
+  let shown=1,done=false;
+  const draw=(pick)=>{
+    stage.innerHTML=top("Хто я?",`${G.i+1}/8 · `)+`<div class="card"><p class="hint">Зараз можна отримати ${done?"—":4-shown} ★</p>
+    ${clues.slice(0,done?3:shown).map(c=>`<div class="clue">${c}</div>`).join("")}
+    <div class="opts">${opts.map(o=>`<button class="opt ${done?(o===name?"ok":o===pick?"no":""):""}" data-o="${o}" ${done?"disabled":""}>${o}</button>`).join("")}</div>
+    <div class="row">${!done&&shown<3?`<button class="main" id="more" style="background:var(--bg)">Ще підказка</button>`:""}${done?`<button class="main" id="nx">Далі</button>`:""}</div></div>`;
+  };
+  draw();
+  stage.onclick=e=>{
+    const b=e.target.closest("[data-o]");
+    if(b&&!done){done=true;const ok=b.dataset.o===name;if(ok)G.score+=4-shown;else G.miss.push(`${name}: ${clues[2]}`);draw(b.dataset.o);return}
+    if(e.target.id==="more"){shown++;draw()}
+    if(e.target.id==="nx"){G.i++;stage.onclick=null;who()}
+  };
+}
+
+/* 3. Словник */
+function terms(){
+  if(G.i===3)return finish();
+  const set=sh(TERMS).slice(0,5),defs=sh(set.map(x=>x[1]));
+  let selT=null,done=[];
+  const draw=()=>{
+    stage.innerHTML=top("Словник дружинника",`Раунд ${G.i+1}/3 · `)+`<div class="card"><p class="hint">Обери термін, потім — його значення.</p>
+    <div class="pairs"><div>${set.map((t,k)=>`<button class="opt ${done.includes(k)?"ok":selT===k?"sel":""}" data-t="${k}" ${done.includes(k)?"disabled":""}>${t[0]}</button>`).join("")}</div>
+    <div>${defs.map((d,k)=>{const dn=done.some(i=>set[i][1]===d);return `<button class="opt ${dn?"ok":""}" data-d="${k}" ${dn?"disabled":""}>${d}</button>`}).join("")}</div></div>
+    ${done.length===5?`<button class="main" id="nx">Далі</button>`:""}</div>`;
+  };
+  draw();
+  stage.onclick=e=>{
+    const t=e.target.closest("[data-t]"),d=e.target.closest("[data-d]");
+    if(t){selT=+t.dataset.t;draw();return}
+    if(d&&selT!==null){
+      if(set[selT][1]===defs[+d.dataset.d]){done.push(selT);G.score++;selT=null;draw()}
+      else{const m=`${set[selT][0]} — ${set[selT][1].toLowerCase()}`;if(!G.miss.includes(m))G.miss.push(m);G.score=Math.max(0,G.score-0);d.classList.add("no","shake");setTimeout(()=>d.classList.remove("no","shake"),450)}
+    }
+    if(e.target.id==="nx"){G.i++;stage.onclick=null;terms()}
+  };
+}
+
+/* 4. Пам'ятки */
+let monSet=[];
+function mons(){
+  if(G.i===0)monSet=sh(MONS);
+  if(G.i===monSet.length)return finish();
+  const [q,a,w]=monSet[G.i],opts=sh([a,...w]);let done=false;
+  const draw=(pick)=>{
+    stage.innerHTML=top("Скарби Русі",`${G.i+1}/${monSet.length} · `)+`<div class="card"><p class="big">${q}</p>
+    <div class="opts">${opts.map(o=>`<button class="opt ${done?(o===a?"ok":o===pick?"no":""):""}" data-o="${o}" ${done?"disabled":""}>${o}</button>`).join("")}</div>
+    ${done?`<button class="main" id="nx">Далі</button>`:""}</div>`;
+  };
+  draw();
+  stage.onclick=e=>{
+    const b=e.target.closest("[data-o]");
+    if(b&&!done){done=true;if(b.dataset.o===a)G.score+=2;else G.miss.push(`${q} — ${a}`);draw(b.dataset.o);return}
+    if(e.target.id==="nx"){G.i++;stage.onclick=null;mons()}
+  };
+}
+
+/* 5. Бліц */
+function blitz(){
+  const set=sh(BLITZ);let t=60,fb="";
+  const draw=()=>{
+    const s=set[G.i];
+    stage.innerHTML=top("Бліц",`⏱ ${t} с · `)+`<div class="bar"><div style="width:${t/60*100}%"></div></div>
+    <div class="card"><p class="big">${s[0]}</p>
+    <div class="tf"><button style="background:var(--ok)" data-v="1">Правда</button><button style="background:var(--red)" data-v="0">Неправда</button></div>
+    <p class="fb">${fb}</p></div>`;
+  };
+  draw();
+  timer=setInterval(()=>{t--;if(t<=0)return finish();const p=stage.querySelector(".pill"),b=stage.querySelector(".bar div");if(p)p.textContent=`⏱ ${t} с · Слава: ${G.score}`;if(b)b.style.width=t/60*100+"%"},1000);
+  stage.onclick=e=>{
+    const b=e.target.closest("[data-v]");if(!b)return;
+    const s=set[G.i],ok=+b.dataset.v===s[1];
+    if(ok){G.score++;fb="✓ Так!"+(s[2]?" "+s[2]:"")}
+    else{fb="✗ Ні. "+(s[2]||"Це правда.");G.miss.push(s[1]?s[0]:s[2])}
+    G.i++;if(G.i>=set.length)return finish();draw();
+  };
+}
+
+function boot(d){best=(d&&d.best)||{};try{const l=JSON.parse(localStorage.getItem('rus-best')||'{}');for(const k in l)best[k]=Math.max(best[k]||0,l[k])}catch(e){}drawHome()}
+window.claude?.hot?.snapshot(()=>({best}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
